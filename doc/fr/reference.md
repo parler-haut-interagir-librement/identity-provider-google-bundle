@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a743d2e42834ec6415c070928b8760b7180dae0e4a93b53f0e3836b08b3b4b9f -->
+<!-- phil-dev source-sha256=112390eb85c9d33ca2b1c360d99fb0d879e7dd4f11146ee3f759e7adb9940d95 -->
 # Référence
 
 Chaque type public du paquet, avec son rôle.
@@ -24,11 +24,14 @@ Chaque type public du paquet, avec son rôle.
 | `Application\SecurityEventTokenReader` | Vérifie la signature, l'émetteur, l'audience et l'âge d'un jeton d'événement de sécurité. |
 | `Application\SecurityEventReceiver` | Agit sur les événements d'un jeton : sessions fermées, sujets retenus ou libérés, événements envoyés. |
 | `Application\Receipt` | Ce qui est résulté d'un jeton : reçu auparavant, événements, sessions fermées. |
-| `Application\ReplayGuard` | Les identifiants des jetons sur lesquels on a agi, dans un bassin PSR-6. |
+| `Application\ReplayGuard` | Les jetons reçus, réservés sous un verrou et marqués une fois traités, dans un bassin PSR-6 ; l'identifiant stable d'un jeton. |
 | `Application\LinkedSessions` | Le compte auquel un sujet est lié, et la fermeture de ses sessions par le bundle. |
 | `Application\Contract\SubjectHolds` | Le port des sujets retenus. |
 | `Application\Event\SecurityEventReceived` | L'événement envoyé une fois par événement de sécurité sur lequel on a agi. |
+| `Application\Event\SigningKeysServedStale` | L'événement envoyé quand les clés de Google n'ont pas pu être relues et que leur dernière copie a été servie. |
+| `Application\Event\DiscoveryDocumentServedStale` | L'événement envoyé quand un document de découverte de Google n'a pas pu être relu et que sa dernière copie a été servie. |
 | `Application\Exception\TransmitterUnreachable` | Les clés de l'émetteur n'ont pas pu être lues : le point de terminaison répond 503. |
+| `Application\Exception\StateNotKept` | Une retenue, une levée ou la marque d'un jeton non écrite : le point de terminaison répond 503. |
 
 ## Infrastructure
 
@@ -39,6 +42,8 @@ Chaque type public du paquet, avec son rôle.
 | `Infrastructure\Http\SafeHttpTransport` | L'`HttpClientInterface` de Symfony sur phil/safe-http, pour les pièces OpenID Connect de Symfony. |
 | `Infrastructure\Http\SafeHttpResponse`, `Infrastructure\Http\ReadChunk` | Une réponse lue par phil/safe-http, et ses fragments, comme le contrat de Symfony les donne. |
 | `Infrastructure\Cache\CacheSubjectHolds` | Les sujets retenus dans un bassin PSR-6. |
+| `Infrastructure\Cache\StaleSigningKeys` | Le cache des clés de Google donné aux deux vérificateurs, qui sert leur dernière copie pendant 24 heures quand Google ne peut pas être lu. |
+| `Infrastructure\Cache\StaleDiscoveryDocument` | Le cache des documents de découverte de Google donné aux deux `OidcDiscovery`, qui sert leur dernière copie pendant 24 heures quand Google ne peut pas être lu. |
 | `Infrastructure\DependencyInjection\GoogleServices` | Les services, à partir de la configuration. |
 | `PhilIdentityProviderGoogleBundle` | Le bundle et son arbre de configuration. |
 
