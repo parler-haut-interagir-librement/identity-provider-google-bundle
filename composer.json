@@ -27,8 +27,8 @@
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-sodium": "*",
-        "phil/identity-provider-bundle": "^0.5@dev",
-        "phil/safe-http": "^0.3.0@dev",
+        "phil/identity-provider-bundle": "^0.6@dev",
+        "phil/safe-http": "^0.3.0@dev || ^0.4@dev",
         "phil/url": "^0.1.6@dev",
         "psr/cache": "^3.0",
         "psr/clock": "^1.0",
@@ -75,7 +75,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

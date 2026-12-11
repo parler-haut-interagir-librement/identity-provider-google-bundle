@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=04c66d9fcd9521a23ca5768c5ba676cf073bb470cfa54415762f7ef156975255 -->
+<!-- phil-dev source-sha256=ddcc3b3b08d4bf09dd62edabc1c82a12b6bf3132af77c121b7248bb385741969 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,17 @@ Tous les changements notables de `phil/identity-provider-google-bundle` seront c
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.1-alpha - 2026-12-11
 
-La prochaine version est la 0.2.0-alpha : le récepteur des événements de sécurité demande une fabrique de verrous, et
+### Modifié
+
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+- Exige `phil/identity-provider-bundle` 0.6.0-alpha, publiée en même temps que cette version ; les versions antérieures
+  ne sont plus acceptées.
+
+## 0.2.0-alpha - 2026-12-08
+
+Le récepteur des événements de sécurité demande une fabrique de verrous, et
 `ReplayGuard` et `SecurityEventReceived` changent.
 
 ### Ajouté
