@@ -78,8 +78,11 @@ person in.
 
 ## Requirements
 
-PHP 8.5 or later with `ext-mbstring`, `ext-openssl` and `ext-sodium`, Symfony 8.2, phil/identity-provider-bundle with its module `external`, and
-`web-token/jwt-library`, which Symfony's OpenID Connect pieces verify the tokens with.
+PHP 8.5 or later with `ext-mbstring`, `ext-openssl` and `ext-sodium`, Symfony 8.2.2, phil/identity-provider-bundle with
+its module `external`, and `web-token/jwt-library`, which Symfony's OpenID Connect pieces verify the tokens with.
+
+The bundle also requires `phil/ddd-bundle` 0.5, the shared vocabulary of the bundles with a Domain layer, which brings
+`phil/ddd`.
 
 ## Contributing
 

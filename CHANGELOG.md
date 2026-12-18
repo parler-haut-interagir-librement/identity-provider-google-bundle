@@ -6,6 +6,22 @@ All notable changes to `phil/identity-provider-google-bundle` will be documented
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.3-alpha - 2026-12-18
+
+### Changed
+
+- Requires `phil/ddd-bundle` 0.5 and `phil/ddd` 0.1, the shared vocabulary of the bundles with a Domain layer.
+  `InvalidSecurityEventToken` implements `Phil\Ddd\Exception\DomainError`: an application catches it with the other errors of the
+  domain in a single `catch`.
+- Accepts `phil/url` 0.3, the minor version its main branch opens, as well as 0.2.
+
+### Security
+
+- Requires `web-token/jwt-library` 4.3.1 or later, as `phil/identity-provider-bundle` already does: the 4.3.1 security
+  release is the one the package is tested with, and the 4.2 versions are no longer accepted.
+- Requires `phil/identity-provider-bundle` 0.8.0-alpha, its latest security release; earlier versions are no longer
+  accepted.
+
 ## 0.2.2-alpha - 2026-12-16
 
 ### Changed

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=db87d4e1b12c6fd684a2b0abcc4c1e5d7f4a7f8da21dc52e5b019c6581fa38d8 -->
+<!-- phil-dev source-sha256=5358914ffab633e2b450ef7fe5e1d7cd81fa49ecaf1c94999e3bc0328d096ee3 -->
 # phil/identity-provider-google-bundle
 
 **Permettre de se connecter avec Google à une application qui exécute phil/identity-provider-bundle, et lier le compte
@@ -81,9 +81,12 @@ connecte une personne.
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente avec `ext-mbstring`, `ext-openssl` et `ext-sodium`, Symfony 8.2,
+PHP 8.5 ou une version plus récente avec `ext-mbstring`, `ext-openssl` et `ext-sodium`, Symfony 8.2.2,
 phil/identity-provider-bundle avec son module `external`, et `web-token/jwt-library`, avec lequel les pièces OpenID
 Connect de Symfony vérifient les jetons.
+
+Le bundle exige aussi `phil/ddd-bundle` 0.5, le vocabulaire commun des bundles qui ont une couche Domain, qui amène
+`phil/ddd`.
 
 ## Contribuer
 
