@@ -29,8 +29,8 @@
         "ext-sodium": "*",
         "phil/ddd": "^0.1@dev",
         "phil/ddd-bundle": "^0.5@dev",
-        "phil/identity-provider-bundle": "^0.8.1@dev",
-        "phil/safe-http": "^0.5.1@dev",
+        "phil/identity-provider-bundle": "^0.9@dev",
+        "phil/safe-http": "^0.5.1@dev || ^0.6@dev",
         "phil/url": "^0.2@dev || ^0.3@dev",
         "psr/cache": "^3.0",
         "psr/clock": "^1.0",
@@ -56,6 +56,9 @@
         "symfony/clock": "^8.2",
         "symfony/event-dispatcher": "^8.2"
     },
+    "conflict": {
+        "spomky-labs/pki-framework": "<1.6.5"
+    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
@@ -77,7 +80,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=af9630c2eed1024d6f1a9683d5c883f01f9ebf4a42e7da0b85344ef7a1ff8dd6 -->
+<!-- phil-dev source-sha256=cd23bd17435ad9c85930049ecf5f0f68ae497ccc46191cc5e26bafed48445ff5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `phil/identity-provider-google-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** `GoogleSignIn::start()` rend un `GoogleRedirect`, l'adresse et son `state`, et `GoogleProvider::start()`
+  un `ExternalStart`, comme `phil/identity-provider-bundle` 0.9 le demande.
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Sécurité
+
+- Refuse `spomky-labs/pki-framework` avant la 1.6.5, que `web-token/jwt-library` installe : les versions antérieures
+  ont des avis de sécurité, le dernier `GHSA-p4fv-3wh4-fgcj` du 2026-12-23, par lequel une chaîne de certificats coûte
+  des secondes de processeur.
+- Exige `phil/identity-provider-bundle` 0.9.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont
+  plus acceptées.
 
 ## 0.2.4-alpha - 2026-12-22
 
